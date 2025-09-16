@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safeglobal - Your Trusted Partner in Security & Logistics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-color: #1a202c;
+            background-image:
+                linear-gradient(to right, rgba(26, 32, 44, 0.95), rgba(26, 32, 44, 0.8)),
+                url('https://placehold.co/1920x1080/2d3748/e2e8f0?text=Safeglobal');
+            background-size: cover;
+            background-position: center;
+        }
+        .section-title {
+            @apply text-3xl font-bold text-gray-800 mb-2;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-600 mb-8 max-w-2xl mx-auto;
+        }
+        .card {
+            @apply bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 transform hover:-translate-y-2;
+        }
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+        }
+        .page {
+            display: none; /* Hide pages by default */
+        }
+        .page.active {
+            display: block; /* Show active page */
+        }
+
+        /* Animation for client logo scroller */
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .scrolling-wrapper {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .group:hover .scrolling-wrapper {
+            animation-play-state: paused;
+        }
+
+        /* AI Core section background */
+        .ai-core-bg {
+            position: relative;
+            background-color: #111827; /* A dark fallback */
+            overflow: hidden;
+        }
+        .ai-core-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(ellipse at center, rgba(37, 99, 235, 0.2) 0%, rgba(17, 24, 39, 0) 60%),
+                url('https://www.transparenttextures.com/patterns/cubes.png');
+            background-blend-mode: multiply;
+            opacity: 0.4;
+            z-index: 1;
+        }
+        .ai-core-bg > .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glowing effect for the AI core circle */
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px 5px rgba(59, 130, 246, 0.3), 0 0 30px 10px rgba(59, 130, 246, 0.2), inset 0 0 10px rgba(59, 130, 246, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 25px 10px rgba(59, 130, 246, 0.4), 0 0 50px 20px rgba(59, 130, 246, 0.3), inset 0 0 15px rgba(59, 130, 246, 0.3);
+            }
+        }
+        .ai-core-circle {
+            animation: pulse 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-gray-800 nav-link" data-page="home">
+                Safe<span class="text-blue-600">global</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8" id="desktop-nav">
+                <a href="#home" class="text-gray-600 hover:text-blue-600 font-medium transition nav-link" data-page="home">Home</a>
+                <a href="#about" class="text-gray-600 hover:text-blue-600 font-medium transition nav-link" data-page="about">About Us</a>
+                <a href="#services" class="text-gray-600 hover:text-blue-600 font-medium transition nav-link" data-page="services">Services</a>
+                <a href="#contact" class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition-colors shadow-md nav-link-button" data-page="contact">Contact Us</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars text-2xl text-gray-800"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <a href="#home" class="block px-6 py-3 text-gray-600 hover:bg-blue-50 nav-link" data-page="home">Home</a>
+            <a href="#about" class="block px-6 py-3 text-gray-600 hover:bg-blue-50 nav-link" data-page="about">About Us</a>
+            <a href="#services" class="block px-6 py-3 text-gray-600 hover:bg-blue-50 nav-link" data-page="services">Services</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-600 hover:bg-blue-50 nav-link" data-page="contact">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="page-home" class="page">
+            <section class="hero-bg text-white">
+                <div class="container mx-auto px-6 py-24 text-center">
+                    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Welcome to Safeglobal</h1>
+                    <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">Your trusted partner in building a safer, more compliant workplace.</p>
+                    
+                    <!-- Icon Toggles Section -->
+                    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                        <!-- About Us Toggle -->
+                        <a href="#about" class="nav-link bg-white/10 backdrop-blur-sm p-8 rounded-xl shadow-lg hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center justify-center" data-page="about">
+                            <div class="text-5xl mb-4 text-blue-300">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">About Us</h3>
+                            <p class="text-gray-300">Learn about our mission, values, and expert team.</p>
+                        </a>
+
+                        <!-- Services Toggle -->
+                        <a href="#services" class="nav-link bg-white/10 backdrop-blur-sm p-8 rounded-xl shadow-lg hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center justify-center" data-page="services">
+                            <div class="text-5xl mb-4 text-blue-300">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Our Services</h3>
+                            <p class="text-gray-300">Explore our comprehensive security & EHS solutions.</p>
+                        </a>
+
+                        <!-- Contact Us Toggle -->
+                        <a href="#contact" class="nav-link bg-white/10 backdrop-blur-sm p-8 rounded-xl shadow-lg hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center justify-center" data-page="contact">
+                            <div class="text-5xl mb-4 text-blue-300">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Contact Us</h3>
+                            <p class="text-gray-300">Get in touch with our experts for a consultation.</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workplace Accidents Statistics Section -->
+            <section id="stats-section" class="py-20 bg-gray-50 border-y border-gray-200">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <!-- Left side: Text content -->
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6 leading-tight">
+                                Do rising workplace accidents demand more effective safety solutions?
+                            </h2>
+                            <p class="text-gray-600 mb-8 text-lg">
+                                A 2019 global study on workplace accidents highlights the dire effects of occupational incidents on business culture, worker well-being, and costs. At <span class="font-bold text-blue-600">Safeglobal</span>, we are committed to helping you overcome it with the right EHS and AI-powered workplace safety software.
+                            </p>
+                             <a href="#services" class="nav-link inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-full hover:bg-blue-700 transition-transform transform hover:scale-105 shadow-lg" data-page="services">Discover Our Technology</a>
+                        </div>
+                        <!-- Right side: Stats -->
+                        <div class="space-y-6">
+                            <div class="p-6 bg-white rounded-xl shadow-md flex items-center space-x-6 border-l-4 border-blue-500">
+                                <div class="text-4xl text-blue-600">
+                                    <i class="fas fa-users-slash"></i>
+                                </div>
+                                <div>
+                                    <p class="stat-number text-4xl font-extrabold text-gray-800" data-target="2.78" data-suffix=" million">0</p>
+                                    <p class="text-gray-500 font-medium">Preventable Deaths</p>
+                                </div>
+                            </div>
+                            <div class="p-6 bg-white rounded-xl shadow-md flex items-center space-x-6 border-l-4 border-blue-500">
+                                <div class="text-4xl text-blue-600">
+                                    <i class="fas fa-hard-hat"></i>
+                                </div>
+                                <div>
+                                    <p class="stat-number text-4xl font-extrabold text-gray-800" data-target="340" data-suffix=" million">0</p>
+                                    <p class="text-gray-500 font-medium">Occupational Accidents</p>
+                                </div>
+                            </div>
+                            <div class="p-6 bg-white rounded-xl shadow-md flex items-center space-x-6 border-l-4 border-blue-500">
+                                <div class="text-4xl text-blue-600">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div>
+                                    <p class="stat-number text-4xl font-extrabold text-gray-800" data-target="3.2" data-prefix="$" data-suffix=" trillion">0</p>
+                                    <p class="text-gray-500 font-medium">In Economic Impact</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Core Technology Section -->
+            <section class="py-20 bg-gray-800 text-white ai-core-bg">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Our End-to-End Technology Stack</h2>
+                    <p class="text-lg text-gray-400 mb-16 max-w-3xl mx-auto">We integrate cutting-edge technologies into a single, intelligent platform for comprehensive EHS Management.</p>
+    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
+                        
+                        <!-- Left Side: Inputs -->
+                        <div class="space-y-6 flex flex-col items-center md:items-end">
+                            <div class="flex items-center space-x-4 text-right">
+                                <div>
+                                    <h3 class="font-bold text-lg">Computer Vision</h3>
+                                    <p class="text-gray-400 text-sm">Real-time video analysis</p>
+                                </div>
+                                <div class="bg-gray-700 p-4 rounded-full border-2 border-blue-500">
+                                    <i class="fas fa-eye text-2xl text-blue-400"></i>
+                                </div>
+                            </div>
+                             <div class="flex items-center space-x-4 text-right">
+                                <div>
+                                    <h3 class="font-bold text-lg">IoT / IIoT</h3>
+                                    <p class="text-gray-400 text-sm">Live sensor data streams</p>
+                                </div>
+                                <div class="bg-gray-700 p-4 rounded-full border-2 border-blue-500">
+                                    <i class="fas fa-wifi text-2xl text-blue-400"></i>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- Center: AI Core -->
+                        <div class="relative text-center order-first md:order-none">
+                            <div class="bg-blue-900/50 border-4 border-blue-400 rounded-full w-56 h-56 mx-auto flex flex-col justify-center items-center shadow-2xl shadow-blue-500/20 z-10 ai-core-circle">
+                                <i class="fas fa-brain text-5xl text-blue-300 mb-3"></i>
+                                <h3 class="text-2xl font-bold">AI Analytics</h3>
+                                <p class="text-gray-300">Data Capture Core</p>
+                            </div>
+                        </div>
+    
+                        <!-- Right Side: Outputs/Controls -->
+                         <div class="space-y-6 flex flex-col items-center md:items-start">
+                            <div class="flex items-center space-x-4 text-left">
+                                 <div class="bg-gray-700 p-4 rounded-full border-2 border-blue-500">
+                                    <i class="fas fa-cogs text-2xl text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">Machine Controls</h3>
+                                    <p class="text-gray-400 text-sm">Automated interventions</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center space-x-4 text-left">
+                                <div class="bg-gray-700 p-4 rounded-full border-2 border-blue-500">
+                                    <i class="fas fa-shield-alt text-2xl text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg">EHS Management</h3>
+                                    <p class="text-gray-400 text-sm">Full scale safety solutions</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                    </div>
+                     <p class="mt-16 text-gray-400 max-w-2xl mx-auto">Our AI Core ingests data from Computer Vision and IoT sensors to power automated Machine Controls and deliver a full-scale EHS Management solution.</p>
+                </div>
+            </section>
+
+            <!-- Client Scroller Section -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-12">Trusted by Industry Leaders</h2>
+                    <div class="relative overflow-hidden group">
+                        <div class="scrolling-wrapper">
+                            <!-- Client logos (duplicated for seamless loop) -->
+                            <div class="flex items-center space-x-20 px-10">
+                                <img src="assets/APOLLO.png" alt="Apex Industries Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/ARO.png" alt="Innovate Corp Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/ISRO.png" alt="Quantum Solutions Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/KM.png" alt="Global Ventures Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/SAINT.png" alt="NextGen Inc. Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/SCD.png" alt="Pioneer Systems Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            </div>
+                            <div class="flex items-center space-x-20 px-10">
+                                <img src="assets/APOLLO.png" alt="Apex Industries Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/ARO.png" alt="Innovate Corp Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/ISRO.png" alt="Quantum Solutions Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/KM.png" alt="Global Ventures Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/SAINT.png" alt="NextGen Inc. Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                                <img src="assets/SCD.png" alt="Pioneer Systems Logo" class="h-12 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="page-about" class="page">
+            <section id="about" class="py-20 bg-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="section-title">Who We Are</h2>
+                    <p class="section-subtitle">
+                        Safeglobal was founded on the principle of delivering uncompromising safety and security solutions. With decades of combined experience, our team of experts is dedicated to protecting your assets, people, and reputation, no matter where your operations take you.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-12 mt-12 text-left">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-blue-600 text-3xl mt-1"><i class="fas fa-globe-americas"></i></div>
+                            <div><h3 class="text-xl font-semibold text-gray-800 mb-2">Global Reach</h3><p>Our network spans continents, providing localized expertise with a global perspective to address complex challenges.</p></div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-blue-600 text-3xl mt-1"><i class="fas fa-users"></i></div>
+                            <div><h3 class="text-xl font-semibold text-gray-800 mb-2">Expert Team</h3><p>Our personnel are rigorously vetted and trained, hailing from elite military, law enforcement, and intelligence backgrounds.</p></div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="text-blue-600 text-3xl mt-1"><i class="fas fa-cogs"></i></div>
+                            <div><h3 class="text-xl font-semibold text-gray-800 mb-2">Integrated Approach</h3><p>We combine advanced technology with proven strategies to deliver comprehensive and customized security solutions.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="commitment" class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center">
+                        <h2 class="section-title">Our Commitment to Excellence</h2>
+                        <p class="section-subtitle">At Safeglobal, our core values guide every decision we make and every action we take.</p>
+                    </div>
+                    <div class="mt-12 flex flex-col md:flex-row items-center gap-12">
+                        <div class="md:w-1/2"><img src="https://placehold.co/600x400/e2e8f0/334155?text=Trust+%26+Integrity" alt="Team discussing a plan" class="rounded-lg shadow-xl w-full"></div>
+                        <div class="md:w-1/2 space-y-6">
+                            <div class="flex items-start"><i class="fas fa-check-circle text-green-500 text-2xl mr-4 mt-1"></i><div><h4 class="font-semibold text-lg text-gray-800">Integrity First</h4><p>We operate with the highest ethical standards, ensuring transparency and trust with our clients.</p></div></div>
+                            <div class="flex items-start"><i class="fas fa-check-circle text-green-500 text-2xl mr-4 mt-1"></i><div><h4 class="font-semibold text-lg text-gray-800">Unwavering Vigilance</h4><p>We maintain a constant state of readiness, adapting to evolving threats to ensure your safety.</p></div></div>
+                            <div class="flex items-start"><i class="fas fa-check-circle text-green-500 text-2xl mr-4 mt-1"></i><div><h4 class="font-semibold text-lg text-gray-800">Client-Centric Focus</h4><p>Your security is our mission. We work closely with you to develop solutions that meet your unique needs.</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Why Choose Us Section -->
+            <section id="why-us" class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center">
+                        <h2 class="section-title">Why Choose Safeglobal?</h2>
+                        <p class="section-subtitle">A scalable EHS solution that adapts to the evolving regulatory landscape to always keep you ahead of the curve.</p>
+                    </div>
+                    <div class="mt-12 grid md:grid-cols-2 gap-8 text-left">
+                        <!-- Customized Approach -->
+                        <div class="flex items-start p-6 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                            <i class="fas fa-drafting-compass text-3xl text-blue-600 mr-5 mt-1 w-8 text-center"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Customized Approach</h3>
+                                <p class="text-gray-600">Experience the advantage of solutions personalized to fit your specific EHS needs and unlock the EHS potential of processes to maximize efficiency and stakeholder satisfaction.</p>
+                            </div>
+                        </div>
+                        <!-- Client-Centric -->
+                        <div class="flex items-start p-6 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                            <i class="fas fa-user-tie text-3xl text-blue-600 mr-5 mt-1 w-8 text-center"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Client-Centric</h3>
+                                <p class="text-gray-600">Benefit from a customer-first approach that prioritizes your needs and brings forth handpicked talent, proven industry experience, and ingenuity to guarantee success.</p>
+                            </div>
+                        </div>
+                        <!-- Mobile Ready -->
+                        <div class="flex items-start p-6 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                            <i class="fas fa-mobile-alt text-3xl text-blue-600 mr-5 mt-1 w-8 text-center"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Mobile Ready</h3>
+                                <p class="text-gray-600">Empower your teams with cloud-native solutions, permitting seamless content delivery and smooth functionality across all smart devices with an active internet connection.</p>
+                            </div>
+                        </div>
+                        <!-- Localized Support -->
+                        <div class="flex items-start p-6 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+                            <i class="fas fa-globe-americas text-3xl text-blue-600 mr-5 mt-1 w-8 text-center"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Localized Support</h3>
+                                <p class="text-gray-600">Realize the power of a deep partner ecosystem, making expertise available locally to support and enhance your EHS solutions landscape per the changing business needs.</p>
+                            </div>
+                        </div>
+                         <!-- Flexible Pricing -->
+                        <div class="flex items-start p-6 bg-gray-50 rounded-lg border-l-4 border-blue-500 md:col-span-2">
+                            <i class="fas fa-hand-holding-usd text-3xl text-blue-600 mr-5 mt-1 w-8 text-center"></i>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Flexible Pricing</h3>
+                                <p class="text-gray-600">Choose a fully customizable EHS solution that bills you on a pay-per-use basis and provides automatic updates regularly, keeping your total cost of ownership to a minimum.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Services Page -->
+        <div id="page-services" class="page">
+            
+             <!-- Services Hero Section -->
+            <section class="relative bg-gray-800 text-white py-24 px-6 text-center overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://placehold.co/1920x600/1f2937/ffffff?text=Advanced+EHS+Technology'); filter: blur(4px); transform: scale(1.1);"></div>
+                <div class="absolute inset-0 bg-black opacity-60"></div>
+                <div class="relative container mx-auto">
+                    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">Our Advanced Solutions</h1>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">Leveraging AI-powered platforms to build a safer, more compliant future for your workplace.</p>
+                </div>
+            </section>
+
+            <!-- AI Solutions Section -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="section-title">Intelligent Safety: Our AI-Powered Solutions</h2>
+                        <p class="section-subtitle">
+                            Leverage the future of workplace safety. Our AI platform fuses advanced computer vision with IoT sensor data to provide unparalleled, real-time risk intelligence, transforming your safety protocols from reactive to predictive.
+                        </p>
+                    </div>
+
+                    <div class="space-y-20">
+                        
+                        <!-- Feature 1: PPE Detection -->
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div class="pr-8">
+                                <div class="flex items-center mb-4"><i class="fas fa-hard-hat text-blue-600 text-3xl mr-4 w-8"></i><h3 class="text-2xl font-bold text-gray-800">AI-Powered PPE Detection</h3></div>
+                                <p class="font-semibold text-gray-700 mb-2">Ensure 100% compliance automatically.</p>
+                                <p class="text-gray-600">Our computer vision models, trained on millions of diverse data points, analyze live video streams to instantly detect missing or improperly worn Personal Protective Equipment. The system creates a closed-loop process by issuing real-time alerts to floor supervisors and logging incidents for trend analysis, ensuring your last line of defense is always active.</p>
+                            </div>
+                            <div><img src="assets/PPED.png" alt="AI Scanning for PPE" class="rounded-lg shadow-xl w-full transform hover:scale-105 transition-transform duration-300"></div>
+                        </div>
+
+                        <!-- Feature 2: Area Controls -->
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div class="md:order-2 pl-8">
+                                <div class="flex items-center mb-4"><i class="fas fa-draw-polygon text-blue-600 text-3xl mr-4 w-8"></i><h3 class="text-2xl font-bold text-gray-800">Intelligent Area Controls</h3></div>
+                                <p class="font-semibold text-gray-700 mb-2">Dynamic virtual fencing for active environments.</p>
+                                <p class="text-gray-600">Go beyond physical barriers. Our AI allows you to create dynamic, virtual 'no-go' zones around moving machinery, hazardous material storage, or sensitive areas. The system integrates with IoT sensors to detect unauthorized entry by personnel or vehicles, triggering immediate alarms and, if configured, automated equipment shutdowns to prevent catastrophic accidents.</p>
+                            </div>
+                            <div class="md:order-1"><img src="assets/area control.png.png" alt="Virtual No-Go Zone" class="rounded-lg shadow-xl w-full transform hover:scale-105 transition-transform duration-300"></div>
+                        </div>
+                        
+                        <!-- Feature 3: Behavioral Safety -->
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div class="pr-8">
+                                <div class="flex items-center mb-4"><i class="fas fa-shoe-prints text-blue-600 text-3xl mr-4 w-8"></i><h3 class="text-2xl font-bold text-gray-800">Proactive Behavioral Safety</h3></div>
+                                <p class="font-semibold text-gray-700 mb-2">Identify and correct unsafe actions before they lead to incidents.</p>
+                                <p class="text-gray-600">Our AI analyzes ergonomics and movement patterns to detect at-risk behaviors like improper lifting, poor posture, or working too close to an edge. By anonymously tracking these leading indicators, you gain powerful, data-driven insights to develop targeted training programs and engineer out risks at their source.</p>
+                            </div>
+                            <div><img src="assets/riskd.png.png" alt="AI analyzing worker behavior" class="rounded-lg shadow-xl w-full transform hover:scale-105 transition-transform duration-300"></div>
+                        </div>
+
+                        <!-- Feature 4: Emergency Alerts -->
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                             <div class="md:order-2 pl-8">
+                                <div class="flex items-center mb-4"><i class="fas fa-bell text-blue-600 text-3xl mr-4 w-8"></i><h3 class="text-2xl font-bold text-gray-800">Automated Emergency Alerts</h3></div>
+                                <p class="font-semibold text-gray-700 mb-2">Instant detection for a faster, more effective response.</p>
+                                <p class="text-gray-600">Using multi-sensor fusion, our AI combines visual data with thermal and acoustic sensors to detect emergencies like fires, chemical spills, or man-down events the moment they occur. The system instantly notifies emergency response teams with the exact location, event type, and live visual feed, drastically reducing response time and improving situational awareness.</p>
+                            </div>
+                            <div class="md:order-1"><img src="assets/emergany.png.webp" alt="Emergency detection system" class="rounded-lg shadow-xl w-full transform hover:scale-105 transition-transform duration-300"></div>
+                        </div>
+
+                        <!-- Feature 5: Vehicle Controls -->
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                            <div class="pr-8">
+                                <div class="flex items-center mb-4"><i class="fas fa-truck-fast text-blue-600 text-3xl mr-4 w-8"></i><h3 class="text-2xl font-bold text-gray-800">AI-Enhanced Vehicle Controls</h3></div>
+                                <p class="font-semibold text-gray-700 mb-2">Prevent collisions and enforce traffic compliance.</p>
+                                <p class="text-gray-600">Our system fuses telematics with computer vision to monitor forklifts and other vehicles for speeding, erratic driving, and proximity to pedestrians. It provides real-time feedback to drivers and managers, enforcing safe operating procedures and preventing costly vehicle-related incidents in busy environments.</p>
+                            </div>
+                            <div><img src="assets/vechcile.png.webp" alt="AI monitoring vehicle safety" class="rounded-lg shadow-xl w-full transform hover:scale-105 transition-transform duration-300"></div>
+                        </div>
+
+                        <!-- Feature 6: Hazard Detection -->
+                        <div class="grid md:grid-cols-2 gap-12 items-center">
+                             <div class="md:order-2 pl-8">
+                                <div class="flex items-center mb-4"><i class="fas fa-biohazard text-blue-600 text-3xl mr-4 w-8"></i><h3 class="text-2xl font-bold text-gray-800">Predictive Hazard Detection</h3></div>
+                                <p class="font-semibold text-gray-700 mb-2">See risks that the human eye might miss.</p>
+                                <p class="text-gray-600">Go beyond simple object recognition. Our AI models are trained to identify subtle patterns that precede equipment failure, structural stress, or other developing hazards. This predictive capability allows you to take preemptive action, transitioning your safety program from incident response to true incident prevention.</p>
+                            </div>
+                            <div class="md:order-1"><img src="assets/hazardd.png.png" alt="AI detecting a potential hazard" class="rounded-lg shadow-xl w-full transform hover:scale-105 transition-transform duration-300"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- EHS Solutions Section -->
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="section-title">Comprehensive EHS Management Platform</h2>
+                    <p class="section-subtitle">
+                        Our integrated EHS platform provides a single source of truth for all your safety, environmental, and compliance needs, empowering you to build a culture of excellence.
+                    </p>
+                    
+                    <!-- Core EHS Solutions Cards -->
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12 text-left">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-600 hover:shadow-xl transition-shadow duration-300">
+                             <div class="text-blue-600 text-3xl mb-3"><i class="fas fa-award"></i></div>
+                             <h3 class="text-xl font-bold text-gray-800 mb-3">Quality & Compliance</h3>
+                             <p class="text-gray-600 text-sm">Streamline audits, manage documentation, and ensure adherence to international standards like ISO 9001.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-600 hover:shadow-xl transition-shadow duration-300">
+                             <div class="text-blue-600 text-3xl mb-3"><i class="fas fa-user-shield"></i></div>
+                             <h3 class="text-xl font-bold text-gray-800 mb-3">Occupational Health & Safety</h3>
+                             <p class="text-gray-600 text-sm">Proactively manage workplace risks, conduct safety inspections, and maintain compliance with OSHA regulations.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-600 hover:shadow-xl transition-shadow duration-300">
+                             <div class="text-blue-600 text-3xl mb-3"><i class="fas fa-leaf"></i></div>
+                             <h3 class="text-xl font-bold text-gray-800 mb-3">Environmental Management</h3>
+                             <p class="text-gray-600 text-sm">Track emissions, manage waste, and ensure compliance with environmental regulations to promote sustainability.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-600 hover:shadow-xl transition-shadow duration-300">
+                             <div class="text-blue-600 text-3xl mb-3"><i class="fas fa-utensils"></i></div>
+                             <h3 class="text-xl font-bold text-gray-800 mb-3">Food and Safety Management</h3>
+                             <p class="text-gray-600 text-sm">Implement HACCP plans, manage supplier compliance, and ensure the safety of your food products from farm to fork.</p>
+                        </div>
+                    </div>
+
+                    <!-- EHS Applications List -->
+                    <div class="max-w-5xl mx-auto mt-16 text-left">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Our Integrated EHS Applications</h3>
+                        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 bg-white p-8 rounded-lg shadow-md border">
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Incident Management</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Inspections & Checklists</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Audits Management</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Safety Observations (BBS)</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Risk Assessment</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>CAPA Management</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Document Control</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Training & E-Learning</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Permit to Work (PTW)</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Asset Management</p>
+                           <p class="flex items-center text-gray-700"><i class="fas fa-check-circle text-green-500 mr-3"></i>Reporting & Analytics</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="page-contact" class="page">
+            <section id="contact" class="py-20 bg-gray-100">
+                <div class="container mx-auto px-6">
+                     <div class="text-center">
+                        <h2 class="section-title">Get in Touch</h2>
+                        <p class="section-subtitle">Have a security concern or need a consultation? Reach out to our team of experts 24/7.</p>
+                    </div>
+                    <div class="max-w-6xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-2xl">
+                        <div class="grid md:grid-cols-2 gap-12 items-start">
+                            <!-- Left: Form -->
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                                <form id="contactForm">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div><label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label><input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></div>
+                                         <div><label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label><input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></div>
+                                    </div>
+                                    <div class="mt-6"><label for="service" class="block text-gray-700 font-medium mb-2">Service of Interest</label><select id="service" name="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"><option>AI Solutions</option><option>EHS Solutions</option><option>General Inquiry</option></select></div>
+                                    <div class="mt-6"><label for="message" class="block text-gray-700 font-medium mb-2">Message</label><textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea></div>
+                                    <div class="mt-8 text-left"><button type="submit" class="bg-blue-600 text-white font-bold py-3 px-10 rounded-full hover:bg-blue-700 transition-colors shadow-lg">Send Message</button></div>
+                                </form>
+                                <div id="form-feedback" class="mt-6"></div>
+                            </div>
+                             <!-- Right: Contact Details -->
+                            <div class="bg-gray-50 p-8 rounded-lg border-l-4 border-blue-500">
+                                 <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                                 <div class="space-y-6 text-gray-600">
+                                     <div class="flex items-start">
+                                         <i class="fas fa-map-marker-alt text-2xl text-blue-600 mr-4 mt-1 w-6 text-center"></i>
+                                         <div>
+                                            <h4 class="font-bold text-gray-800">Our Office</h4>
+                                            <p>26th floor, Amber Gem Tower, Sheik Kalifa Street, Ajman, UAE, PO 4848</p>
+                                        </div>
+                                     </div>
+                                      <div class="flex items-start">
+                                         <i class="fas fa-envelope text-2xl text-blue-600 mr-4 mt-1 w-6 text-center"></i>
+                                         <div>
+                                            <h4 class="font-bold text-gray-800">Email Us</h4>
+                                            <a href="mailto:chand.mohamed@safeglobal.world" class="hover:text-blue-600 transition-colors">chand.mohamed@safeglobal.world</a>
+                                        </div>
+                                     </div>
+                                      <div class="flex items-start">
+                                         <i class="fas fa-phone text-2xl text-blue-600 mr-4 mt-1 w-6 text-center"></i>
+                                         <div>
+                                            <h4 class="font-bold text-gray-800">Call Us</h4>
+                                            <a href="tel:+971569891213" class="hover:text-blue-600 transition-colors">+971 569891213</a>
+                                        </div>
+                                     </div>
+                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div><h3 class="text-xl font-bold mb-4">Safe<span class="text-blue-500">global</span></h3><p class="text-gray-400">Your trusted partner in global security and risk management.</p></div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white nav-link" data-page="services">Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                     <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                     <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-facebook-f"></i></a>
+                     </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-6 text-center text-gray-500"><p>&copy; 2024 Safeglobal. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- State to track if animation has run ---
+            let statsAnimationInitialized = false;
+
+            // --- Counter Animation ---
+            const animateCountUp = (el) => {
+                const target = +el.dataset.target;
+                const duration = 2000; // 2 seconds
+                const prefix = el.dataset.prefix || '';
+                const suffix = el.dataset.suffix || '';
+                let startTime = null;
+
+                const step = (timestamp) => {
+                    if (!startTime) startTime = timestamp;
+                    const progress = Math.min((timestamp - startTime) / duration, 1);
+                    let currentValue = progress * target;
+
+                    if (target % 1 !== 0) { // Handle decimals
+                        el.innerText = prefix + currentValue.toFixed(2) + suffix;
+                    } else { // Handle integers
+                        el.innerText = prefix + Math.floor(currentValue).toLocaleString() + suffix;
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        // Ensure final value is accurate
+                        el.innerText = prefix + target.toLocaleString() + suffix;
+                    }
+                };
+                requestAnimationFrame(step);
+            };
+
+            const initializeStatsAnimation = () => {
+                if (statsAnimationInitialized) {
+                    return; // Prevent re-running the animation
+                }
+                const statsSection = document.getElementById('stats-section');
+                if (!statsSection) return;
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const statNumbers = document.querySelectorAll('.stat-number');
+                            statNumbers.forEach(numberEl => {
+                                animateCountUp(numberEl);
+                            });
+                            statsAnimationInitialized = true; // Mark as done
+                            observer.unobserve(entry.target); // Clean up to save resources
+                        }
+                    });
+                }, { threshold: 0.5 }); // Start when 50% of the section is visible
+
+                observer.observe(statsSection);
+            };
+
+            // --- Routing Function ---
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the target page
+                const targetPage = document.getElementById(`page-${pageId}`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                } else {
+                    // Fallback to home page if page not found
+                    document.getElementById('page-home').classList.add('active');
+                }
+                
+                // Update active state in nav links
+                navLinks.forEach(link => {
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // Close mobile menu on navigation
+                mobileMenu.classList.add('hidden');
+                
+                // Scroll to top of page on navigation
+                window.scrollTo(0, 0);
+
+                // If showing the homepage, ensure the stat animation is ready to run.
+                if (pageId === 'home') {
+                    initializeStatsAnimation();
+                }
+            }
+
+            // --- Event Listeners ---
+            
+            // Handle clicks on all nav links
+            document.body.addEventListener('click', (e) => {
+                const navLink = e.target.closest('.nav-link');
+                if (navLink) {
+                    e.preventDefault();
+                    const pageId = navLink.dataset.page;
+                    // Update hash for history and bookmarking
+                    window.location.hash = pageId;
+                }
+                 const navLinkButton = e.target.closest('.nav-link-button');
+                 if(navLinkButton){
+                    e.preventDefault();
+                    const pageId = navLinkButton.dataset.page;
+                    window.location.hash = pageId;
+                 }
+            });
+
+            // Listen for hash changes (e.g., back/forward button)
+            window.addEventListener('hashchange', () => {
+                const pageId = window.location.hash.substring(1) || 'home';
+                showPage(pageId);
+            });
+
+            // Initial page load
+            const initialPage = window.location.hash.substring(1) || 'home';
+            showPage(initialPage);
+            
+            // Mobile Menu Toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Contact Form Submission (no changes needed here)
+            const contactForm = document.getElementById('contactForm');
+            const formFeedback = document.getElementById('form-feedback');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                formFeedback.innerHTML = `<p class="text-green-500">Thank you for your message! We will get back to you shortly.</p>`;
+                contactForm.reset();
+                setTimeout(() => { formFeedback.innerHTML = ''; }, 5000);
+            });
+            
+            // Header shrink on scroll (optional, but good UX)
+            const header = document.getElementById('header');
+            window.onscroll = function() {
+                if (window.pageYOffset > 50) {
+                    header.classList.add('py-2');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.add('py-4');
+                    header.classList.remove('py-2');
+                }
+            };
+
+        });
+    </script>
+
+</body>
+</html>
+
